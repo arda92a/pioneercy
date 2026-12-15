@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   description:
     "D.S. Electronics — KKTC'nin Pioneer Yetkili Ana Bayii. Oto Teyp, Hoparlör, Amplifikatör ve Subwoofer sistemleri. Lefkoşa, KKTC.",
   keywords: "Pioneer, Kıbrıs, oto teyp, araba sesi, hoparlör, amplifikatör, KKTC",
+  verification: {
+    google: "aC-6atOPMWpEFly5d8L5b06HlBxAxDr4BBYBqxnOwMc",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
