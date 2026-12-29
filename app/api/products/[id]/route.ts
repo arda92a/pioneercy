@@ -5,8 +5,11 @@ import { prisma } from "@/lib/prisma";
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  // Fiyatlar sitede gösterilmiyor; yalnızca giriş yapmış yöneticilere döner
+  const session = await getServerSession(authOptions);
   const product = await prisma.product.findUnique({
     where: { id: Number(id) },
+    omit: { price: !session },
     include: { category: true },
   });
   if (!product) return NextResponse.json({ error: "Ürün bulunamadı" }, { status: 404 });

@@ -1,12 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { formatPrice } from "@/lib/utils";
 
 interface Product {
   id: number;
   name: string;
   description: string | null;
-  price: number | null;
   image: string | null;
   stock: number;
   category: { slug: string; name: string };
@@ -49,10 +47,11 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.description && (
             <p className="text-gray-500 text-xs mt-1.5 line-clamp-2 flex-1">{product.description}</p>
           )}
-          <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
-            <span className="text-[#E4171E] font-bold text-base">{formatPrice(product.price)}</span>
-            {outOfStock && <span className="text-[#E4171E] text-xs font-semibold">Sipariş Ver</span>}
-          </div>
+          {outOfStock && (
+            <div className="mt-3 pt-3 border-t border-gray-100">
+              <span className="text-[#E4171E] text-xs font-semibold">Sipariş Ver</span>
+            </div>
+          )}
         </div>
       </div>
     </Link>

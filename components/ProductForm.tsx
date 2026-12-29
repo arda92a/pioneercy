@@ -238,7 +238,7 @@ export default function ProductForm({ categories, initial }: ProductFormProps) {
             placeholder="0.00"
             className="w-full bg-[#0d0d0d] border border-[#3a3a3a] focus:border-[#E4171E] text-white placeholder-gray-600 rounded-xl px-4 py-3 text-sm outline-none transition-colors"
           />
-          <p className="text-gray-600 text-xs mt-1">Boş bırakılırsa &quot;Fiyat sorunuz&quot; görünür</p>
+          <p className="text-gray-600 text-xs mt-1">Sadece yönetim panelinde görünür, sitede gösterilmez</p>
         </div>
 
         {/* Stock */}

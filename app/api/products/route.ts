@@ -8,11 +8,14 @@ export async function GET(req: NextRequest) {
   const category = searchParams.get("category");
   const featured = searchParams.get("featured");
 
+  // Fiyatlar sitede gösterilmiyor; yalnızca giriş yapmış yöneticilere döner
+  const session = await getServerSession(authOptions);
   const products = await prisma.product.findMany({
     where: {
       ...(category ? { category: { slug: category } } : {}),
       ...(featured === "true" ? { featured: true } : {}),
     },
+    omit: { price: !session },
     include: { category: true },
     orderBy: { createdAt: "asc" },
   });

@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { formatPrice } from "@/lib/utils";
 import ProductImageGallery from "@/components/ProductImageGallery";
 
 export const revalidate = 60;
@@ -64,19 +63,12 @@ export default async function ProductPage({ params }: {
               <p className="text-gray-600 text-sm leading-relaxed mb-6 whitespace-pre-wrap">{product.description}</p>
             )}
 
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 mb-6">
-              <div className="text-gray-500 text-sm mb-1">Fiyat</div>
-              <div className="text-3xl font-black text-[#E4171E]">{formatPrice(product.price)}</div>
-              {product.price == null && (
-                <div className="text-gray-400 text-xs mt-1">Fiyat bilgisi için lütfen arayınız</div>
-              )}
-              {product.stock === 0 && (
-                <div className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-[#E4171E]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E4171E]" />
-                  Sipariş Ver
-                </div>
-              )}
-            </div>
+            {product.stock === 0 && (
+              <div className="self-start inline-flex items-center gap-1.5 mb-6 text-xs font-semibold px-2.5 py-1 rounded-full bg-red-50 text-[#E4171E]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E4171E]" />
+                Sipariş Ver
+              </div>
+            )}
 
             <Link
               href="/iletisim"
@@ -107,7 +99,6 @@ export default async function ProductPage({ params }: {
                   </div>
                   <div className="p-3 border-t border-gray-100">
                     <div className="text-gray-900 text-sm font-semibold line-clamp-1 group-hover:text-[#E4171E] transition-colors">{p.name}</div>
-                    <div className="text-[#E4171E] text-sm font-bold mt-1">{formatPrice(p.price)}</div>
                   </div>
                 </div>
               </Link>
